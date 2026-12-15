@@ -5,6 +5,9 @@ from enum import IntEnum
 
 
 OPERAND_COUNT = 2
+OPCODE_WIDTH = 5
+INSTRUCTION_SIZE = 5
+BYTE_ORDER = "little"
 MIN_UNSIGNED = 0
 
 

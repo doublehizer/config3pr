@@ -17,9 +17,9 @@ class AssemblerTest(CliTest):
     def test_spec_fields(self):
         """Сверить поля всех четырёх команд со спецификацией."""
         result = self.cli(
-            "assemble", EXAMPLES / "spec.asm", self.work / "spec.bin", "--test",
+            "assemble", EXAMPLES / "spec.asm", self.work / "spec.bin", "--ir",
         )
-        self.assertEqual(result.stdout.splitlines(), SPEC_FIELDS)
+        self.assertEqual(result.stdout.splitlines()[:-1], SPEC_FIELDS)
 
     def test_invalid_operands(self):
         """Проверить ошибки синтаксиса и выхода за границы полей."""

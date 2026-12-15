@@ -17,6 +17,7 @@ from pathlib import Path
 
 from .assembler import read_source, show_fields
 from .machine_code import encode_instruction
+from .interpreter import interpret
 
 
 def assemble(args: argparse.Namespace) -> None:
@@ -43,6 +44,13 @@ def build_parser() -> argparse.ArgumentParser:
     assembler.add_argument("--test", action="store_true", help="показ байтов")
     assembler.add_argument("--ir", action="store_true", help="показ полей")
     assembler.set_defaults(handler=assemble)
+
+    interpreter = commands.add_parser("run", help="выполнение программы")
+    interpreter.add_argument("binary", type=Path, help="машинный код")
+    interpreter.add_argument("dump", type=Path, help="выходной CSV-дамп")
+    interpreter.add_argument("start", type=int, help="первый адрес дампа")
+    interpreter.add_argument("end", type=int, help="последний адрес дампа")
+    interpreter.set_defaults(handler=interpret)
     return parser
 
 

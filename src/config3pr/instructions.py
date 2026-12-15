@@ -31,6 +31,8 @@ class Field:
 REGISTER_FIELD = Field("регистр", 6)
 CONSTANT_FIELD = Field("константа", 19)
 ADDRESS_FIELD = Field("адрес памяти", 28)
+REGISTER_COUNT = 1 << REGISTER_FIELD.width
+MAX_ADDRESS = (1 << ADDRESS_FIELD.width) - 1
 OPERAND_FIELDS = {
     Opcode.LOADI: (CONSTANT_FIELD, REGISTER_FIELD),
     Opcode.LOAD: (REGISTER_FIELD, ADDRESS_FIELD),

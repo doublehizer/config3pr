@@ -1,0 +1,48 @@
+"""Учебная виртуальная машина. Вариант 12.
+
+Этапы работы
+1. Разобрать команды и представить каждую команду полями A, B и C.
+2. Упаковать поля в машинную команду и записать двоичный файл.
+3. Декодировать команды, выполнить обращения к памяти и создать CSV-дамп.
+
+По возрастанию сложности
+1. Разбор текста проще всего, у команд одинаковый синтаксис.
+2. Упаковка требует точных сдвигов и правильного порядка байтов.
+3. Интерпретатор сложнее всего, поскольку связывает декодирование,
+   регистры, память данных и запись дампа.
+"""
+
+import argparse
+from pathlib import Path
+
+from .assembler import read_source, show_fields
+
+
+def assemble(args: argparse.Namespace) -> None:
+    """Преобразовать текст программы в список команд."""
+    instructions = read_source(args.source)
+    if args.test:
+        show_fields(instructions)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    """Описать параметры командной строки."""
+    parser = argparse.ArgumentParser(description="УВМ, вариант 12")
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    assembler = commands.add_parser("assemble", help="ассемблирование")
+    assembler.add_argument("source", type=Path, help="исходный файл")
+    assembler.add_argument("output", type=Path, help="двоичный файл")
+    assembler.add_argument("--test", action="store_true", help="показ полей")
+    assembler.set_defaults(handler=assemble)
+    return parser
+
+
+def main() -> None:
+    """Запустить выбранную команду и вывести диагностику ошибок."""
+    parser = build_parser()
+    args = parser.parse_args()
+    try:
+        args.handler(args)
+    except (OSError, ValueError) as error:
+        parser.exit(1, f"Ошибка: {error}\n")
